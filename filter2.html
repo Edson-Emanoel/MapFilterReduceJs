@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Array Filter - JS</title>
+</head>
+<body>
+    <input type="text" placeholder="Busque por uma fruta" id="fruitInput" />
+    <br />
+    <div id="fruits-list"></div>
+
+    <script>
+        // São os dados(array)
+        const fruits = ["banana", "maça", "kiwi", "abacate", "mirtilo"];
+
+        // Pega a div
+        const fruitsList = document.getElementById("fruits-list");
+
+        // Pega o input
+        const input = document.getElementById("fruitInput");
+        
+        input.addEventListener("focusout", (e) => {
+            e.preventDefault();
+
+            const inputText = e.target.value;
+        
+            // Traz todos dados
+            const mapFruit = fruits.map((f) => f);
+
+            // Filtro
+            const filter = mapFruit.filter((f) => f.includes(inputText));
+            
+            // Trás os dados de acordo o filtro
+            const mapFiltered = filter.map((f) => f);
+
+            // Adiciona o traço(hífen) entre os elementos
+            const itemMap = mapFiltered.join(" - ");
+
+            // Adiciona os item como texto dentro da div
+            fruitsList.innerText = filter ? mapFiltered : mapFruit;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <input type="text" id="searchInput" />
+    <button>Buscar</button>
+    
+    <script>
+        const searchBtn = document.querySelector("button")
+        const searchInput = document.getElementById("searchInput");
+        const tasks = ["Estudar Python", "Estudar Java", "Estudar JavaScript", "Estudar Sass"]
+
+
+        searchInput.addEventListener("focusout", (e) => {
+            e.preventDefault();
+
+            const searchText = e.target.value;
+            
+            const tasksMap = tasks.map((task) => task);
+            const tasksFiltered = tasksMap.filter((t) => t.includes(searchText));
+
+            console.log("Tarefas Filtradas: " + tasksFiltered);
+            console.log("Todas Tarefas: " + tasksMap);
+        })
+    </script>
+</body>
+</html>

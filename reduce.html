@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Array Reduce - JS</title>
+</head>
+<body>
+    <div id="numbs-list"></div>
+
+    <script>
+        // São os dados(array)
+        const numbs = ["500", "603", "259", "432", "238"];
+
+        // Pega a div
+        const numbsList = document.getElementById("numbs-list");
+
+        // Traz os dados
+        const mapN = numbs.map((n) => n);
+
+        // Adiciona o traço(hífen) entre os elementos
+        const itemMap = mapN.join(" + "); 
+
+        // Soma todos os valores
+        const total = mapN.reduce((acc, n) => {
+            return acc + Number(n);
+        }, 0);
+
+        // Adiciona os item como texto dentro da div
+        numbsList.innerText = itemMap + " = " + total;
+    </script>
+</body>
+</html>

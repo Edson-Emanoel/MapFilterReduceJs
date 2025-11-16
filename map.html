@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Array Map - JS</title>
+</head>
+<body>
+    <div id="fruits-list"></div>
+
+    <script>
+        // São os dados(array)
+        const fruits = ["banana", "maça", "kiwi", "abacate", "mirtilo"];
+
+        // Pega a div
+        const fruitsList = document.getElementById("fruits-list");
+
+        // Traz os dados
+        const mapF = fruits.map((f) => f);
+
+        // Adiciona o traço(hífen) entre os elementos
+        const itemMap = mapF.join(" - "); 
+
+        // Adiciona os item como texto dentro da div
+        fruitsList.innerText = itemMap;
+    </script>
+</body>
+</html>
